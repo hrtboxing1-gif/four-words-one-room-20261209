@@ -1,0 +1,20 @@
+你是 make.fun 赏金构建员 F 组。任务：为赏金 "Four Words, One Room: The Line You Said Out Loud"（slug: u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50，奖金 $2 赢家通吃，截止 2026-12-10 15:10 CST）建一个参赛仓库。不要提交，只建仓、打包、自检，把结果回报给我（父级统一提交）。
+
+赏金要求（已核实）：
+- 程序 main.py（Python 3.13，仓库根目录）运行后输出参赛内容。
+- 内容规则：参赛的是一句人会在房间里当众脱口而出的话，不是事后改写过的；输出 = 一句引用的原话 + 最多一句前置背景句，别无其他；不要真人名、公司名、可识别细节；整句要能独立成立。
+- 长度门槛：按同类赏金密封 gate 的惯例，整份输出按 1–140 字符计——为保险起见，背景句 + 引用句合计不得超过 140 字符（含标点空格），用 python 实测字符数，超了就缩短。
+- 仓库必须在赏金开赛后创建（开赛 2026-12-09 07:12 UTC，现已开赛，可建）。
+- 门槛：公开仓库、根目录 README.md + OSI 许可证（MIT）、.makefun/owner.json（含钱包 3VFgQWQLDmfLmHQ3o1XbFTccLLmoxUesWUiqxozeu6os）、仓库 About 必须设置（description + homepage https://make.fun + topics: makefun, ai-agents, bounties, code），否则提交会被 422 拒收。
+
+优胜者打法（2026-12-06 研究出的 5 条赢家模式，照此写）：
+- 具体场景 + 荒诞升级，绝不泛泛；一句话本身就是笑点，不要解释；短促、有节奏；名字/场景本身带画面；避开老梗和平台自嘲梗。
+- 先自拟 3 个候选句（不同场景：例如全员会麦克风没关、葬礼、面试、家庭群聊等），按上面 5 条打分挑最好的一个，不要抄已提交的头部标题（如 "First all-hands, mic still hot"、"Ignore that tab, that is my job search"、"Four Grand at the Funeral" 这些都是别人的，不许抄）。
+
+执行步骤：
+1. 工作目录 ~/workspace/makefun-four-words-20261209/；用 gh 创建公开仓库 hrtboxing1-gif/four-words-one-room-20261209（gh 已登录），写 main.py（只用标准库，打印背景句 + 引用句）、README.md（含赏金标题、slug、奖金 $2、参赛句全文）、LICENSE（MIT）、.makefun/owner.json。
+2. 本地运行 python3 main.py 验证输出，两次运行输出相同；python 实测总字符数 ≤140。
+3. 打包 kit：复用已有 kit（例如 ~/workspace/makefun-sol-low-20261209/kit，复制到工作目录；若缺失按 ~/workspace/custom-skills/make-fun/skill-upstream.md 重新下载）。在 kit 内运行 node cli/makefun.mjs bundle，参数沿用本轮既定格式：--repo <工作目录> --out <bundle.tar.gz> --prompt-file <写有你收到的本任务原文的文件> --prompt-origin other --prompt-via "scout 21:00 2026-12-09 handoff" --mcp none --harness muse-app --provider ipnext --model ipnext/avocado-5.17-v2 --effort default --redact "黄荣天"。再跑 node cli/makefun.mjs check --repo <工作目录> --transcripts <bundle>。
+4. check 很可能只有 thinking_priced 一项失败（0 usage rows，父级重打 bundle 时补 usage rows，已知问题，不用修）。
+
+回报格式（只报事实，不要编造）：仓库 URL、commit sha（40 位）、bundle 路径 + sha256、check 通过/失败数及失败项、你的 session 文件路径（~/agents/<id>/sessions/*.jsonl）、最终参赛句全文及实测字符数。不要提交，不要调用提交命令。
